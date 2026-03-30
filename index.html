@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Auto Tapper Web - Full Auto Clicker Simulator. Set click points, intervals, swipes &amp; run unlimited auto taps. Perfect for games, no root needed. Sleek mobile-first demo.">
+    <meta name="keywords" content="auto clicker, auto tapper, auto clicker for games, web auto clicker, clicker simulator, auto tap, game automation, floating panel clicker">
+    <meta name="author" content="SAMER SAEID">
+    <meta name="robots" content="index, follow">
+    <title>Auto Tapper - Auto Clicker Web Simulator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://yourdomain.com/auto-tapper-web">
+</head>
+<body class="bg-dark text-white">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top shadow-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <i class="bi bi-hand-index-thumb-fill me-2 fs-3 text-success"></i>
+                Auto Tapper
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#" onclick="switchTab(0)"><i class="bi bi-speedometer2 me-1"></i>Demo</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#" onclick="switchTab(1)"><i class="bi bi-plus-circle me-1"></i>Points</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#" onclick="switchTab(2)"><i class="bi bi-file-earmark-text me-1"></i>Scripts</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#" onclick="switchTab(3)"><i class="bi bi-gear me-1"></i>Settings</a></li>
+                    <li class="nav-item ms-3">
+                        <div onclick="toggleFloatingPanel()" class="btn btn-success btn-sm rounded-pill px-3 d-flex align-items-center">
+                            <i class="bi bi-window-sidebar me-1"></i>
+                            Floating Panel
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / STATUS BAR -->
+    <div class="bg-black py-3 border-bottom border-success">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex align-items-center">
+                <span class="badge bg-success fs-6 px-3 py-2"><i class="bi bi-circle-fill animate-pulse me-1"></i>READY</span>
+                <h1 class="h4 mb-0 ms-3 text-success">Auto Tapper</h1>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="text-center">
+                    <small class="text-muted">Speed</small><br>
+                    <span id="speedDisplay" class="fw-bold text-success fs-5">200 ms</span>
+                </div>
+                <div class="text-center">
+                    <small class="text-muted">Clicks</small><br>
+                    <span id="clickCounter" class="fw-bold text-white fs-5">0</span>
+                </div>
+                <button onclick="toggleAutoClicker()" id="startBtn" class="btn btn-success btn-lg px-5 rounded-pill shadow-sm">
+                    <i class="bi bi-play-circle-fill me-2"></i>START AUTO TAP
+                </button>
+                <button onclick="stopAutoClicker()" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                    <i class="bi bi-stop-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="container py-5" id="mainContent">
+        
+        <!-- TAB 0: DEMO SCREEN -->
+        <div id="tab-0" class="tab-panel active">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="demo-screen border border-3 border-success rounded-5 shadow-lg position-relative overflow-hidden" id="demoScreen"
+                         style="height: 520px; background: linear-gradient(180deg, #112200, #001100); cursor: crosshair;">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center text-success opacity-25 fs-1 fw-bold">
+                            YOUR GAME SCREEN
+                        </div>
+                        <canvas id="demoCanvas" width="800" height="520" class="w-100 h-100"></canvas>
+                        
+                        <!-- Click points will be drawn here -->
+                        <div id="pointsLayer" class="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"></div>
+                        
+                        <div class="position-absolute bottom-3 end-3 bg-black bg-opacity-75 rounded-3 p-3 text-white small">
+                            Click anywhere to add tap points<br>
+                            <span class="text-success">Auto taps will appear here</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 1: CLICK POINTS -->
+        <div id="tab-1" class="tab-panel">
+            <h4 class="mb-4 text-success"><i class="bi bi-plus-circle me-2"></i>Manage Tap Points</h4>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="pointsList" class="list-group"></div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card bg-black border-success h-100">
+                        <div class="card-body">
+                            <h6>Pro Tips</h6>
+                            <ul class="text-muted small">
+                                <li>✅ Add unlimited points</li>
+                                <li>✅ Support swipe gestures</li>
+                                <li>✅ Randomize locations</li>
+                                <li>✅ Export as script</li>
+                            </ul>
+                            <button onclick="clearAllPoints()" class="btn btn-outline-danger w-100 mt-4">🗑️ Clear All Points</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: SCRIPTS -->
+        <div id="tab-2" class="tab-panel">
+            <h4 class="mb-4 text-success"><i class="bi bi-file-earmark-text me-2"></i>Saved Scripts</h4>
+            <div class="row g-3" id="scriptsContainer">
+                <!-- Filled by JS -->
+            </div>
+            <button onclick="saveCurrentScript()" class="btn btn-success mt-4 px-5">💾 Save Current Setup as Script</button>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="tab-3" class="tab-panel">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-success mb-3">Click Settings</h5>
+                    <div class="mb-4">
+                        <label class="form-label">Tap Interval <span id="intervalValue" class="float-end text-success">200 ms</span></label>
+                        <input type="range" id="intervalSlider" class="form-range" min="50" max="1000" value="200" oninput="updateInterval(this.value)">
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="randomToggle" checked>
+                        <label class="form-check-label" for="randomToggle">Random delay (anti-detection)</label>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Duration</label>
+                        <select id="durationSelect" class="form-select bg-black text-white border-success">
+                            <option value="0">Infinite</option>
+                            <option value="30">30 seconds</option>
+                            <option value="60" selected>60 seconds</option>
+                            <option value="300">5 minutes</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-success mb-3">Advanced</h5>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="swipeMode">
+                        <label class="form-check-label">Enable swipe gestures</label>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="multiTap" checked>
+                        <label class="form-check-label">Multi-point tapping</label>
+                    </div>
+                    <button onclick="exportScript()" class="btn btn-outline-success w-100 mb-2">📤 Export Script</button>
+                    <button onclick="importDemoScript()" class="btn btn-outline-light w-100">📥 Import Demo Script</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FLOATING PANEL (draggable) -->
+    <div id="floatingPanel" class="position-fixed bg-black border border-success rounded-4 shadow-xl p-3 d-none" style="bottom: 30px; right: 30px; width: 260px; cursor: grab; z-index: 9999;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <strong><i class="bi bi-window-sidebar"></i> Floating Control</strong>
+            <i onclick="toggleFloatingPanel()" class="bi bi-x-circle fs-4 text-success" style="cursor:pointer"></i>
+        </div>
+        <button onclick="toggleAutoClicker()" id="floatStartBtn" class="btn btn-success w-100 mb-2">▶ START TAPPING</button>
+        <button onclick="stopAutoClicker()" class="btn btn-outline-light w-100">⏹ STOP</button>
+        <hr class="my-3 border-success">
+        <small class="text-muted">Speed: <span id="floatSpeed">200 ms</span></small>
+        <input type="range" id="floatSlider" class="form-range" min="50" max="1000" value="200" oninput="syncSlider(this.value)">
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white py-4 border-top border-success">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                <div>
+                    <span class="text-success">&copy; Copyright SAMER SAEID</span>
+                </div>
+                <div class="text-center">
+                    Made by ♥️ <a href="https://bio.link/samer" target="_blank" class="text-white text-decoration-none fw-bold">SAMER SAEID</a>
+                </div>
+                <div class="small text-white-50">
+                    100% Responsive • Works on Mobile, Tablet &amp; Desktop • SEO Optimized
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
